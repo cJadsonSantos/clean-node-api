@@ -8,7 +8,9 @@
   },
   "keywords": [],
   "type": "commonjs",
-  "dependencies": {
-    "git-commit-msg-linter": "^5.0.10"
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "git-commit-msg-linter": "^5.0.10",
+    "typescript": "^7.0.2"
   }
 }
