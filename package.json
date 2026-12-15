@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
+    "test-staged": "jest --findRelatedTests --passWithNoTests",
     "lint": "eslint .",
     "prepare": "husky"
   },
@@ -23,6 +24,10 @@
     "typescript": "^6.0.3"
   },
   "lint-staged": {
-    "*.{js,ts}": "eslint --fix"
+    "*.js": "eslint --fix",
+    "*.ts": [
+      "eslint --fix",
+      "npm run test-staged --"
+    ]
   }
 }
