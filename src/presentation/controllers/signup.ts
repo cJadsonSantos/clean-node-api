@@ -5,7 +5,7 @@ export enum HttpStatusCode {
 interface HttpRequest {
   body: {
     name?: string;
-    email: string;
+    email?: string;
     password: string;
     passwordConfirmation: string;
   };
@@ -17,14 +17,14 @@ interface HttpResponse {
 }
 
 interface Validation {
-  hasErrors: (input: unknown) => Error | null;
+  validate: (input: unknown) => Error | null;
 }
 
 export class SignUpController {
   constructor(private readonly validation: Validation) {}
 
   handle(httpRequest: HttpRequest): HttpResponse {
-    const error = this.validation.hasErrors(httpRequest.body);
+    const error = this.validation.validate(httpRequest.body);
 
     if (error !== null) {
       return {
