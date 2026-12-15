@@ -13,26 +13,29 @@ interface HttpRequest {
 
 interface HttpResponse {
   statusCode: HttpStatusCode;
+  body: unknown;
 }
 
 interface Validation {
-  hasErrors: (input: unknown) => boolean;
+  hasErrors: (input: unknown) => Error | null;
 }
 
 export class SignUpController {
   constructor(private readonly validation: Validation) {}
 
   handle(httpRequest: HttpRequest): HttpResponse {
-    const hasErrors = this.validation.hasErrors(httpRequest.body);
+    const error = this.validation.hasErrors(httpRequest.body);
 
-    if (hasErrors) {
+    if (error !== null) {
       return {
         statusCode: HttpStatusCode.BAD_REQUEST,
+        body: error,
       };
     }
 
     return {
       statusCode: HttpStatusCode.BAD_REQUEST,
+      body: null,
     };
   }
 }
