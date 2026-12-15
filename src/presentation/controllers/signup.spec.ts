@@ -1,12 +1,9 @@
 import { SignUpController, HttpStatusCode } from "./signup";
+import { validateSignUp } from "./signup-validation";
 
 describe("Signup Controller", () => {
   it("Should return 400 if no name is provided", () => {
-    const validation = {
-      hasErrors: () => new Error("Missing parameter: name"),
-    };
-
-    const sut = new SignUpController(validation);
+    const sut = new SignUpController({ validate: validateSignUp });
 
     const httpRequest = {
       body: {
@@ -19,5 +16,21 @@ describe("Signup Controller", () => {
     const httpResponse = sut.handle(httpRequest);
     expect(httpResponse.statusCode).toBe(HttpStatusCode.BAD_REQUEST);
     expect(httpResponse.body).toEqual(new Error("Missing parameter: name"));
+  });
+
+  it("Should return 400 if no email is provided", () => {
+    const sut = new SignUpController({ validate: validateSignUp });
+
+    const httpRequest = {
+      body: {
+        name: "John Doe",
+        password: "password123",
+        passwordConfirmation: "password123",
+      },
+    };
+
+    const httpResponse = sut.handle(httpRequest);
+    expect(httpResponse.statusCode).toBe(HttpStatusCode.BAD_REQUEST);
+    expect(httpResponse.body).toEqual(new Error("Missing parameter: email"));
   });
 });
