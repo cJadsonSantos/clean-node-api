@@ -3,7 +3,7 @@ import { SignUpController, HttpStatusCode } from "./signup";
 describe("Signup Controller", () => {
   it("Should return 400 if no name is provided", () => {
     const validation = {
-      hasErrors: () => true,
+      hasErrors: () => new Error("Missing parameter: name"),
     };
 
     const sut = new SignUpController(validation);
@@ -18,5 +18,6 @@ describe("Signup Controller", () => {
 
     const httpResponse = sut.handle(httpRequest);
     expect(httpResponse.statusCode).toBe(HttpStatusCode.BAD_REQUEST);
+    expect(httpResponse.body).toEqual(new Error("Missing parameter: name"));
   });
 });
