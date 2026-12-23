@@ -1,21 +1,8 @@
+import {HttpRequest, HttpResponse} from '../protocols/http'
+
 export enum HttpStatusCode {
   BAD_REQUEST = 400,
 }
-
-interface HttpRequest {
-  body: {
-    name?: string;
-    email?: string;
-    password: string;
-    passwordConfirmation: string;
-  };
-}
-
-interface HttpResponse {
-  statusCode: HttpStatusCode;
-  body: unknown;
-}
-
 interface Validation {
   validate: (input: unknown) => Error | null;
 }
